@@ -1,0 +1,27 @@
+import { useState } from 'react';
+import { ScrollText, Settings as SettingsIcon, CheckCircle2, AlertTriangle, XCircle, Save } from 'lucide-react';
+import { PageHeader } from '@/components/common/PageHeader';
+import { StatusBadge } from '@/components/common/StatusBadge';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Input } from '@/components/ui/input';
+import { Switch } from '@/components/ui/switch';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import { ACTIVITY_LOGS } from '@/data/mockData';
+import { formatDateTime } from '@/lib/utils';
+import { toast } from 'sonner';
+
+export function ActivityPage() {
+  const [status, setStatus] = useState('all');
+  const logs = ACTIVITY_LOGS.filter((l) => status === 'all' || l.status === status);
+  return <div className="space-y-6"><PageHeader title="Activity Logs" subtitle="Review platform events, pipeline runs, and user activity." /><div className="flex gap-2"><Select value={status} onValueChange={setStatus}><SelectTrigger className="w-36"><SelectValue placeholder="Status" /></SelectTrigger><SelectContent><SelectItem value="all">All Status</SelectItem><SelectItem value="SUCCESS">Success</SelectItem><SelectItem value="WARNING">Warning</SelectItem><SelectItem value="FAILED">Failed</SelectItem><SelectItem value="INFO">Info</SelectItem></SelectContent></Select></div><Card><CardContent className="p-0"><Table><TableHeader><TableRow><TableHead className="pl-6">Timestamp</TableHead><TableHead>Event</TableHead><TableHead>Component</TableHead><TableHead>User</TableHead><TableHead className="pr-6">Status</TableHead></TableRow></TableHeader><TableBody>{logs.map((log) => <TableRow key={log.id}><TableCell className="pl-6 text-muted-foreground">{formatDateTime(log.timestamp)}</TableCell><TableCell className="font-medium">{log.event}</TableCell><TableCell>{log.component}</TableCell><TableCell className="text-muted-foreground">{log.user}</TableCell><TableCell className="pr-6"><StatusBadge status={log.status} /></TableCell></TableRow>)}</TableBody></Table></CardContent></Card></div>;
+}
+
+export function SettingsPage() {
+  const [workspace, setWorkspace] = useState('RetailPulse');
+  const [pipelineAlerts, setPipelineAlerts] = useState(true);
+  const [qualityAlerts, setQualityAlerts] = useState(true);
+  return <div className="space-y-6"><PageHeader title="Settings" subtitle="Configure your RetailPulse workspace and platform preferences." /><Tabs defaultValue="general" className="space-y-4"><TabsList><TabsTrigger value="general">General</TabsTrigger><TabsTrigger value="data">Data</TabsTrigger><TabsTrigger value="notifications">Notifications</TabsTrigger><TabsTrigger value="security">Security</TabsTrigger></TabsList><TabsContent value="general"><Card><CardHeader><CardTitle className="text-base">General Settings</CardTitle></CardHeader><CardContent className="max-w-xl space-y-4"><div><label className="mb-2 block text-sm font-medium">Workspace name</label><Input value={workspace} onChange={(e) => setWorkspace(e.target.value)} /></div><div><label className="mb-2 block text-sm font-medium">Environment</label><Input value="Development" disabled /></div><Button onClick={() => toast.success('Workspace settings saved')}><Save className="mr-1.5 h-4 w-4" />Save Changes</Button></CardContent></Card></TabsContent><TabsContent value="data"><Card><CardHeader><CardTitle className="text-base">Data Configuration</CardTitle></CardHeader><CardContent className="max-w-xl space-y-4"><div><label className="mb-2 block text-sm font-medium">Default warehouse</label><Input value="BigQuery" readOnly /></div><div><label className="mb-2 block text-sm font-medium">Default dataset</label><Input value="analytics" readOnly /></div></CardContent></Card></TabsContent><TabsContent value="notifications"><Card><CardHeader><CardTitle className="text-base">Notification Preferences</CardTitle></CardHeader><CardContent className="max-w-xl space-y-5"><div className="flex items-center justify-between"><div><p className="text-sm font-medium">Pipeline failure alerts</p><p className="text-xs text-muted-foreground">Notify when a pipeline run fails.</p></div><Switch checked={pipelineAlerts} onCheckedChange={setPipelineAlerts} /></div><div className="flex items-center justify-between"><div><p className="text-sm font-medium">Data quality alerts</p><p className="text-xs text-muted-foreground">Notify when quality scores drop.</p></div><Switch checked={qualityAlerts} onCheckedChange={setQualityAlerts} /></div></CardContent></Card></TabsContent><TabsContent value="security"><Card><CardHeader><CardTitle className="text-base">Security</CardTitle></CardHeader><CardContent className="max-w-xl space-y-4"><div className="rounded-lg border border-border bg-muted/30 p-4"><p className="text-sm font-medium">Session</p><p className="mt-1 text-xs text-muted-foreground">Signed in as admin@retailpulse.in · Development workspace</p></div><div><label className="mb-2 block text-sm font-medium">API key</label><Input placeholder="API keys will be managed by the backend" disabled /></div></CardContent></Card></TabsContent></Tabs></div>;
+}

@@ -1,0 +1,118 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Light enterprise theme */
+    --background: 210 20% 97%;
+    --foreground: 215 25% 13%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 215 25% 13%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 215 25% 13%;
+
+    /* Primary: deep slate/blue for enterprise credibility */
+    --primary: 217 33% 17%;
+    --primary-foreground: 210 40% 98%;
+
+    --secondary: 210 20% 95%;
+    --secondary-foreground: 215 25% 13%;
+
+    --muted: 210 16% 93%;
+    --muted-foreground: 215 14% 45%;
+
+    --accent: 210 40% 96%;
+    --accent-foreground: 215 25% 13%;
+
+    /* Status colors */
+    --success: 142 71% 38%;
+    --success-foreground: 0 0% 100%;
+    --warning: 38 92% 45%;
+    --warning-foreground: 0 0% 100%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+    --info: 217 91% 55%;
+    --info-foreground: 0 0% 100%;
+
+    --border: 214 20% 88%;
+    --input: 214 20% 88%;
+    --ring: 217 33% 17%;
+
+    /* Chart palette — restrained, professional */
+    --chart-1: 217 33% 30%;
+    --chart-2: 173 58% 39%;
+    --chart-3: 38 92% 50%;
+    --chart-4: 142 71% 40%;
+    --chart-5: 280 55% 50%;
+    --chart-6: 0 72% 55%;
+
+    --radius: 0.5rem;
+
+    --sidebar: 217 33% 15%;
+    --sidebar-foreground: 210 30% 90%;
+    --sidebar-muted: 215 20% 45%;
+    --sidebar-border: 217 25% 22%;
+    --sidebar-accent: 217 33% 22%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html,
+  body,
+  #root {
+    @apply h-full;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont,
+      'Segoe UI', Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+@layer components {
+  /* Custom scrollbar for data-dense UIs */
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background: hsl(var(--border));
+    border-radius: 3px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--muted-foreground));
+  }
+}
+
+/* Terminal log styling */
+.terminal-log {
+  font-family: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', Menlo, Consolas,
+    monospace;
+}
+
+/* Subtle grid background for graph canvases */
+.graph-canvas {
+  background-image: radial-gradient(
+    hsl(var(--border)) 1px,
+    transparent 1px
+  );
+  background-size: 20px 20px;
+}
+
+/* Recharts tooltip override */
+.recharts-default-tooltip {
+  border-radius: 0.5rem !important;
+  border: 1px solid hsl(var(--border)) !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08) !important;
+}
