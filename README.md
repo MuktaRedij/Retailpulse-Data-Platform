@@ -6,6 +6,15 @@ RetailPulse is a full-stack retail analytics and data engineering platform built
 
 ## Features
 
+### Platform Shell
+
+- Global search with grouped results spanning pipelines, warehouse tables, data sources, products, and pages
+- Breadcrumb navigation tracking the current section
+- Date range picker (24 hours through year to date) in the header
+- Manual refresh control with spinning indicator and last-refreshed timestamp
+- Notification dropdown with severity-tagged platform events
+- Collapsible sidebar with mobile overlay and user account menu
+
 ### Dashboard
 
 - KPI cards with sparklines for revenue, orders, AOV, and active customers
